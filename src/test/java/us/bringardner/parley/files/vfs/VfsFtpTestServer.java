@@ -79,7 +79,7 @@ final class VfsFtpTestServer implements VfsTestServer {
 		s.setFtpRoot(FileSourceFactory.getDefaultFactory().createFileSource(home.toString()));
 		s.setPort(0);
 		s.setSecure(implicitTls);
-		s.setLogLevel(LogLevel.ERROR);
+		s.getLogger().setLevel(LogLevel.ERROR);
 		try {
 			s.start();
 		} catch (Exception e) {
@@ -135,7 +135,7 @@ final class VfsFtpTestServer implements VfsTestServer {
 	@Override
 	public VfsFtpFileSourceFactory connect() throws IOException {
 		VfsFtpFileSourceFactory f = new VfsFtpFileSourceFactory();
-		f.setLogLevel(LogLevel.ERROR);
+		f.getLogger().setLevel(LogLevel.ERROR);
 		f.setConnectionProperties(properties());
 		assertTrue(f.connect(), "can't connect to " + HOST + ":" + port());
 		return f;

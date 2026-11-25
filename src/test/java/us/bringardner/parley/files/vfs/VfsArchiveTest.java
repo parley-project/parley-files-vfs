@@ -88,7 +88,7 @@ public class VfsArchiveTest {
 
 	static VfsArchiveFileSourceFactory newFactory(String type) {
 		VfsArchiveFileSourceFactory f = (VfsArchiveFileSourceFactory) FileSourceFactory.getFileSourceFactory("vfs" + type);
-		f.setLogLevel(LogLevel.ERROR);
+		f.getLogger().setLevel(LogLevel.ERROR);
 		return f;
 	}
 

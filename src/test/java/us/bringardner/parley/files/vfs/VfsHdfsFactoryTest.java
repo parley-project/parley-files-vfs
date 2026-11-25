@@ -52,7 +52,7 @@ public class VfsHdfsFactoryTest {
 	static VfsHdfsFileSourceFactory forCluster(String url) {
 		URI u = URI.create(url);
 		VfsHdfsFileSourceFactory f = new VfsHdfsFileSourceFactory();
-		f.setLogLevel(LogLevel.ERROR);
+		f.getLogger().setLevel(LogLevel.ERROR);
 		f.setHost(u.getHost());
 		f.setPort(u.getPort());
 		return f;
@@ -92,7 +92,7 @@ public class VfsHdfsFactoryTest {
 			return;
 		}
 		VfsHdfsFileSourceFactory f = new VfsHdfsFileSourceFactory();
-		f.setLogLevel(LogLevel.ERROR);
+		f.getLogger().setLevel(LogLevel.ERROR);
 		f.setHost("127.0.0.1");
 		IOException e = assertThrows(IOException.class, f::connect);
 		assertEquals("vfshdfs needs commons-vfs2-hdfs (org.apache.commons:commons-vfs2-hdfs) and Hadoop's client"
@@ -132,7 +132,7 @@ public class VfsHdfsFactoryTest {
 	void withTheLibrary() throws IOException {
 		org.junit.jupiter.api.Assumptions.assumeTrue(libraryPresent(), "no commons-vfs2-hdfs (the hdfs profile)");
 		VfsHdfsFileSourceFactory f = new VfsHdfsFileSourceFactory();
-		f.setLogLevel(LogLevel.ERROR);
+		f.getLogger().setLevel(LogLevel.ERROR);
 		f.setHost("127.0.0.1");
 		try (java.net.ServerSocket s = new java.net.ServerSocket(0)) {
 			f.setPort(s.getLocalPort());

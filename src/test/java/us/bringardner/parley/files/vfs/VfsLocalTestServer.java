@@ -118,7 +118,7 @@ final class VfsLocalTestServer implements VfsTestServer {
 	@Override
 	public VfsFileSourceFactory connect() throws IOException {
 		VfsFileSourceFactory f = newFactory();
-		f.setLogLevel(LogLevel.ERROR);
+		f.getLogger().setLevel(LogLevel.ERROR);
 		f.setConnectionProperties(properties());
 		assertTrue(f.connect(), "can't connect " + getName());
 		return f;

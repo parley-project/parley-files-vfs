@@ -200,7 +200,7 @@ public class VfsWebdavTest {
 		assertEquals("inner", read(f.createFileSource("/dir/b.txt")));
 		assertArrayEquals(new String[] { "b.txt", "sub" }, sorted(f.createFileSource("/dir").list()));
 		VfsWebdavFileSourceFactory bad = new VfsWebdavFileSourceFactory();
-		bad.setLogLevel(LogLevel.ERROR);
+		bad.getLogger().setLevel(LogLevel.ERROR);
 		Properties p = server.properties();
 		p.setProperty(VfsWebFileSourceFactory.PROP_PASSWORD, "wrong");
 		bad.setConnectionProperties(p);

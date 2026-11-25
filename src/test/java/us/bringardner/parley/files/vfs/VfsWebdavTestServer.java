@@ -196,7 +196,7 @@ final class VfsWebdavTestServer implements VfsTestServer {
 	@Override
 	public VfsWebdavFileSourceFactory connect() throws IOException {
 		VfsWebdavFileSourceFactory f = keyStore == null ? new VfsWebdavFileSourceFactory() : new VfsWebdavsFileSourceFactory();
-		f.setLogLevel(LogLevel.ERROR);
+		f.getLogger().setLevel(LogLevel.ERROR);
 		f.setConnectionProperties(properties());
 		if( !f.connect() ) {
 			throw new IOException("can't connect to " + getName());

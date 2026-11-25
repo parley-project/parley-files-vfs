@@ -219,7 +219,7 @@ public class VfsHttpTest {
 				"the listing's requests log in too");
 		for (String password : new String[] { "wrong", null }) {
 			VfsHttpFileSourceFactory bad = new VfsHttpFileSourceFactory();
-			bad.setLogLevel(LogLevel.ERROR);
+			bad.getLogger().setLevel(LogLevel.ERROR);
 			Properties p = server.properties();
 			if( password == null ) {
 				p.remove(VfsHttpFileSourceFactory.PROP_PASSWORD);
@@ -281,7 +281,7 @@ public class VfsHttpTest {
 	@Test
 	void nobodyListeningFailsTheConnect() throws IOException {
 		VfsHttpFileSourceFactory f = new VfsHttpFileSourceFactory();
-		f.setLogLevel(LogLevel.ERROR);
+		f.getLogger().setLevel(LogLevel.ERROR);
 		Properties p = server.properties();
 		try (java.net.ServerSocket s = new java.net.ServerSocket(0)) {
 			p.setProperty(VfsHttpFileSourceFactory.PROP_PORT, "" + s.getLocalPort());

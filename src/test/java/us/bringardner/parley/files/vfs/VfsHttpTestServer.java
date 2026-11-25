@@ -175,7 +175,7 @@ final class VfsHttpTestServer implements VfsTestServer {
 	@Override
 	public VfsHttpFileSourceFactory connect() throws IOException {
 		VfsHttpFileSourceFactory f = tls == null ? new VfsHttpFileSourceFactory() : new VfsHttpsFileSourceFactory();
-		f.setLogLevel(LogLevel.ERROR);
+		f.getLogger().setLevel(LogLevel.ERROR);
 		f.setConnectionProperties(properties());
 		if( !f.connect() ) {
 			throw new IOException("can't connect to " + getName());

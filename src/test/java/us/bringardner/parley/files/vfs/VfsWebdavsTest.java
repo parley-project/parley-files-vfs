@@ -97,7 +97,7 @@ public class VfsWebdavsTest {
 
 	private VfsWebdavsFileSourceFactory factory(String host) {
 		VfsWebdavsFileSourceFactory f = new VfsWebdavsFileSourceFactory();
-		f.setLogLevel(LogLevel.ERROR);
+		f.getLogger().setLevel(LogLevel.ERROR);
 		Properties p = server.properties();
 		p.setProperty(VfsWebFileSourceFactory.PROP_HOST, host);
 		f.setConnectionProperties(p);

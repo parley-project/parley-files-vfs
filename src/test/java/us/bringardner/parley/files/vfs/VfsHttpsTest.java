@@ -120,7 +120,7 @@ public class VfsHttpsTest {
 	}
 
 	private <T extends VfsHttpFileSourceFactory> T factory(T f, VfsHttpTestServer s, String host) {
-		f.setLogLevel(LogLevel.ERROR);
+		f.getLogger().setLevel(LogLevel.ERROR);
 		Properties p = s.properties();
 		p.setProperty(VfsHttpFileSourceFactory.PROP_HOST, host);
 		f.setConnectionProperties(p);
