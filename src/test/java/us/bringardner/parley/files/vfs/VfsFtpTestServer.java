@@ -28,7 +28,6 @@ import java.nio.file.Paths;
 import java.util.Properties;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import us.bringardner.parley.core.LogLevel;
 import us.bringardner.parley.files.FileSourceFactory;
 import us.bringardner.parley.files.test.FileSourceTestSupport;
 import us.bringardner.parley.ftp.server.AnonymousUserRegistry;
@@ -79,7 +78,6 @@ final class VfsFtpTestServer implements VfsTestServer {
 		s.setFtpRoot(FileSourceFactory.getDefaultFactory().createFileSource(home.toString()));
 		s.setPort(0);
 		s.setSecure(implicitTls);
-		s.getLogger().setLevel(LogLevel.ERROR);
 		try {
 			s.start();
 		} catch (Exception e) {
@@ -135,7 +133,6 @@ final class VfsFtpTestServer implements VfsTestServer {
 	@Override
 	public VfsFtpFileSourceFactory connect() throws IOException {
 		VfsFtpFileSourceFactory f = new VfsFtpFileSourceFactory();
-		f.getLogger().setLevel(LogLevel.ERROR);
 		f.setConnectionProperties(properties());
 		assertTrue(f.connect(), "can't connect to " + HOST + ":" + port());
 		return f;

@@ -41,11 +41,13 @@ import org.junit.jupiter.api.Test;
 
 import us.bringardner.parley.files.FileSource;
 import us.bringardner.parley.files.FileSourceFactory;
+import us.bringardner.parley.logging.testing.ErrorsExpected;
 
 /**
  * The vfsftp and vfsftps factories: their registration and URLs (Q8, Q9), parley-files-ftp's
  * settings, the VFS options they change (DESIGN 10), copies and file systems.
  */
+@ErrorsExpected
 public class VfsFtpFactoryTest {
 
 	private static VfsFtpTestServer server;

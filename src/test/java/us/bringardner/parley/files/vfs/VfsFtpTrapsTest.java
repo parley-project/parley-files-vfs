@@ -31,11 +31,13 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import us.bringardner.parley.files.FileSource;
+import us.bringardner.parley.logging.testing.ErrorsExpected;
 
 /**
  * The VFS traps (AbstractVfsTrapsTest) over vfsftp, and what ftp adds: times can't be set (VFS's
  * ftp has no way to), but are read to the second (MDTM, which VFS uses only when told).
  */
+@ErrorsExpected
 public class VfsFtpTrapsTest extends AbstractVfsTrapsTest {
 
 	@BeforeAll

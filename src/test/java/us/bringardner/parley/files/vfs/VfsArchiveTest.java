@@ -46,7 +46,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import us.bringardner.parley.core.LogLevel;
 import us.bringardner.parley.files.FileSource;
 import us.bringardner.parley.files.FileSourceFactory;
 import us.bringardner.parley.files.test.FileSourceTestSupport;
@@ -88,7 +87,6 @@ public class VfsArchiveTest {
 
 	static VfsArchiveFileSourceFactory newFactory(String type) {
 		VfsArchiveFileSourceFactory f = (VfsArchiveFileSourceFactory) FileSourceFactory.getFileSourceFactory("vfs" + type);
-		f.getLogger().setLevel(LogLevel.ERROR);
 		return f;
 	}
 

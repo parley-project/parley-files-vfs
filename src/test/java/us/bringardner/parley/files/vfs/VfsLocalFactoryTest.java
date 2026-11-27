@@ -42,7 +42,6 @@ import java.util.Properties;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
-import us.bringardner.parley.core.LogLevel;
 import us.bringardner.parley.files.FileSource;
 import us.bringardner.parley.files.FileSourceFactory;
 import us.bringardner.parley.files.test.FileSourceTestSupport;
@@ -65,7 +64,6 @@ public class VfsLocalFactoryTest {
 	}
 
 	private <T extends VfsFileSourceFactory> T connected(T f, Properties p) throws IOException {
-		f.getLogger().setLevel(LogLevel.ERROR);
 		if( p != null ) {
 			f.setConnectionProperties(p);
 		}
@@ -150,7 +148,6 @@ public class VfsLocalFactoryTest {
 		Files.write(file, "x".getBytes(StandardCharsets.UTF_8));
 		for (Path bad : new Path[] { file, home.resolve("missing") }) {
 			VfsFileFileSourceFactory f = new VfsFileFileSourceFactory();
-			f.getLogger().setLevel(LogLevel.ERROR);
 			f.setRoot(bad.toString());
 			made.add(f);
 			IOException e = assertThrows(IOException.class, f::connect);

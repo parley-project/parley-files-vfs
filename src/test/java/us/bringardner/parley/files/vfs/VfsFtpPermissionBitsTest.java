@@ -23,6 +23,7 @@ import java.io.IOException;
 
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeAll;
+import us.bringardner.parley.logging.testing.ErrorsExpected;
 
 /**
  * The ftp permission hook (AbstractVfsPermissionBitsTest): the bits from the server's listing.
@@ -30,6 +31,7 @@ import org.junit.jupiter.api.BeforeAll;
  * every file is writable, so as root the owner's write bit is always on: run as an ordinary user
  * (parley-files-ftp's tests need the same).
  */
+@ErrorsExpected
 public class VfsFtpPermissionBitsTest extends AbstractVfsPermissionBitsTest {
 
 	@BeforeAll

@@ -42,6 +42,7 @@ import java.util.Properties;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import us.bringardner.parley.logging.testing.ErrorsExpected;
 
 /**
  * JSch, commons-net, commons-compress, httpclient5 and commons-vfs2-jackrabbit2 are optional (README B8, C14, F1, G5, H5): an application that uses only vfsftp has no
@@ -53,6 +54,7 @@ import org.junit.jupiter.api.Test;
  * class path without one library's jar, over the platform class loader (so nothing leaks in from
  * the test's own). The servers run in the test's loader; only JDK types cross between the two.
  */
+@ErrorsExpected
 public class VfsOptionalLibrariesTest {
 
 	private static VfsSftpTestServer sftp;

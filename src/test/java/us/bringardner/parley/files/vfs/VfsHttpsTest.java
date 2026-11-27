@@ -47,7 +47,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import us.bringardner.parley.core.LogLevel;
 import us.bringardner.parley.core.SecureBaseObject;
 import us.bringardner.parley.files.FileSource;
 import us.bringardner.parley.files.FileSourceFactory;
@@ -120,7 +119,6 @@ public class VfsHttpsTest {
 	}
 
 	private <T extends VfsHttpFileSourceFactory> T factory(T f, VfsHttpTestServer s, String host) {
-		f.getLogger().setLevel(LogLevel.ERROR);
 		Properties p = s.properties();
 		p.setProperty(VfsHttpFileSourceFactory.PROP_HOST, host);
 		f.setConnectionProperties(p);

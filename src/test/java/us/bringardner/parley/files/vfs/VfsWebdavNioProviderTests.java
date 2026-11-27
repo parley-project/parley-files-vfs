@@ -26,8 +26,10 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import us.bringardner.parley.files.test.AbstractNioProviderTests;
+import us.bringardner.parley.logging.testing.ErrorsExpected;
 
 /** java.nio.file.Files over vfswebdav (the shared NIO suite), on Tomcat's WebdavServlet. */
+@ErrorsExpected
 public class VfsWebdavNioProviderTests extends AbstractNioProviderTests {
 
 	@BeforeAll

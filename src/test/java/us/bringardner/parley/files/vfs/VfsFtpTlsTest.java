@@ -52,6 +52,7 @@ import org.junit.jupiter.api.Test;
 
 import us.bringardner.parley.core.SecureBaseObject;
 import us.bringardner.parley.files.FileSource;
+import us.bringardner.parley.logging.testing.ErrorsExpected;
 
 /**
  * vfsftp with secure (explicit TLS: AUTH TLS) and vfsftps (implicit TLS) against Parley's
@@ -60,6 +61,7 @@ import us.bringardner.parley.files.FileSource;
  * "localhost" only, and is trusted as parley-files-viewer's certificate dialog would after asking
  * (SecureBaseObject's default trust managers).
  */
+@ErrorsExpected
 public class VfsFtpTlsTest {
 
 	private static final String[] KEYSTORE_PROPERTIES = {

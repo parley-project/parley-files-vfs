@@ -22,8 +22,10 @@ package us.bringardner.parley.files.vfs;
 import java.io.IOException;
 
 import org.junit.jupiter.api.BeforeAll;
+import us.bringardner.parley.logging.testing.ErrorsExpected;
 
 /** Random access over vfsftp (AbstractVfsRandomAccessTest): reading at a position only. */
+@ErrorsExpected
 public class VfsFtpRandomAccessTest extends AbstractVfsRandomAccessTest {
 
 	@BeforeAll

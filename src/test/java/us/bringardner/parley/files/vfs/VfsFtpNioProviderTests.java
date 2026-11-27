@@ -26,8 +26,10 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import us.bringardner.parley.files.test.AbstractNioProviderTests;
+import us.bringardner.parley.logging.testing.ErrorsExpected;
 
 /** java.nio.file.Files over vfsftp (the shared NIO suite), on a Parley FTP server of its own. */
+@ErrorsExpected
 public class VfsFtpNioProviderTests extends AbstractNioProviderTests {
 
 	@BeforeAll
@@ -55,6 +57,7 @@ public class VfsFtpNioProviderTests extends AbstractNioProviderTests {
 
 	/** Creates a directory with rwxr-x---, which VFS's ftp can't set. */
 	@Override
+	@ErrorsExpected
 	@Test
 	public void testCreateDir() throws Exception {
 		Assumptions.abort("VFS's ftp can't set permission bits (DESIGN 5.3, 10)");

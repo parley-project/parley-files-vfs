@@ -51,7 +51,6 @@ import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import us.bringardner.parley.core.LogLevel;
 import us.bringardner.parley.files.test.FileSourceTestSupport;
 
 /**
@@ -196,7 +195,6 @@ final class VfsWebdavTestServer implements VfsTestServer {
 	@Override
 	public VfsWebdavFileSourceFactory connect() throws IOException {
 		VfsWebdavFileSourceFactory f = keyStore == null ? new VfsWebdavFileSourceFactory() : new VfsWebdavsFileSourceFactory();
-		f.getLogger().setLevel(LogLevel.ERROR);
 		f.setConnectionProperties(properties());
 		if( !f.connect() ) {
 			throw new IOException("can't connect to " + getName());

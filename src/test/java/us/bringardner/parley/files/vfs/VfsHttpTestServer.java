@@ -48,7 +48,6 @@ import com.sun.net.httpserver.HttpServer;
 import com.sun.net.httpserver.HttpsConfigurator;
 import com.sun.net.httpserver.HttpsServer;
 
-import us.bringardner.parley.core.LogLevel;
 import us.bringardner.parley.files.test.FileSourceTestSupport;
 
 /**
@@ -175,7 +174,6 @@ final class VfsHttpTestServer implements VfsTestServer {
 	@Override
 	public VfsHttpFileSourceFactory connect() throws IOException {
 		VfsHttpFileSourceFactory f = tls == null ? new VfsHttpFileSourceFactory() : new VfsHttpsFileSourceFactory();
-		f.getLogger().setLevel(LogLevel.ERROR);
 		f.setConnectionProperties(properties());
 		if( !f.connect() ) {
 			throw new IOException("can't connect to " + getName());

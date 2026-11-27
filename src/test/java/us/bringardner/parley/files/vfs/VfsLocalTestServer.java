@@ -28,7 +28,6 @@ import java.nio.file.Paths;
 import java.util.Properties;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import us.bringardner.parley.core.LogLevel;
 import us.bringardner.parley.files.test.FileSourceTestSupport;
 
 /**
@@ -118,7 +117,6 @@ final class VfsLocalTestServer implements VfsTestServer {
 	@Override
 	public VfsFileSourceFactory connect() throws IOException {
 		VfsFileSourceFactory f = newFactory();
-		f.getLogger().setLevel(LogLevel.ERROR);
 		f.setConnectionProperties(properties());
 		assertTrue(f.connect(), "can't connect " + getName());
 		return f;

@@ -22,8 +22,10 @@ package us.bringardner.parley.files.vfs;
 import java.io.IOException;
 
 import org.junit.jupiter.api.BeforeAll;
+import us.bringardner.parley.logging.testing.ErrorsExpected;
 
 /** The shared lock suite over vfsftp (AbstractVfsLockTest). */
+@ErrorsExpected
 public class VfsFtpLockTest extends AbstractVfsLockTest {
 
 	@BeforeAll

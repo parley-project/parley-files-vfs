@@ -44,7 +44,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import us.bringardner.parley.core.LogLevel;
 import us.bringardner.parley.files.FileSource;
 import us.bringardner.parley.files.FileSourceFactory;
 
@@ -200,7 +199,6 @@ public class VfsWebdavTest {
 		assertEquals("inner", read(f.createFileSource("/dir/b.txt")));
 		assertArrayEquals(new String[] { "b.txt", "sub" }, sorted(f.createFileSource("/dir").list()));
 		VfsWebdavFileSourceFactory bad = new VfsWebdavFileSourceFactory();
-		bad.getLogger().setLevel(LogLevel.ERROR);
 		Properties p = server.properties();
 		p.setProperty(VfsWebFileSourceFactory.PROP_PASSWORD, "wrong");
 		bad.setConnectionProperties(p);
