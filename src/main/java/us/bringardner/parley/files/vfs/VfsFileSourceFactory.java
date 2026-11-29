@@ -584,8 +584,8 @@ public abstract class VfsFileSourceFactory extends FileSourceFactory {
 		if( user == null || user.isEmpty() ) {
 			return super.whoAmI();
 		}
-		FileSourceUser ret = new FileSourceUser();
-		ret.setName(user);
+		// (a name, not a number: -1, so it is never taken for the superuser, id 0)
+		FileSourceUser ret = new FileSourceUser(-1, user);
 		return ret;
 	}
 
